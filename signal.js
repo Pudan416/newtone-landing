@@ -5,7 +5,7 @@
   const photo = document.querySelector('#reference'), toggle = document.querySelector('#motion');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const colors = ['#e52330','#c95902','#00834c','#174cef','#7f26d6'];
-  const words = ['hide','your','words','from AI','transcription.'];
+  const words = ['hide','your','words','from AI','transcription'];
   const ink = '#0b1830', TAU = 2*Math.PI;
   const peak = (x,width) => Math.exp(-((x/width)**2));
   const clamp = x => Math.max(0,Math.min(1,x));
@@ -137,46 +137,44 @@
     const box=view.getBoundingClientRect();
     if(!box.width)return;
     mobile=matchMedia('(max-width:740px)').matches;
-    W=mobile?720:1882;H=mobile?630:600;
-    unit=mobile?.70:1;
+    W=mobile?720:1882;H=mobile?365:600;
+    unit=mobile?.66:1;
     const dpr=Math.min(3,Math.max(1.5,devicePixelRatio));
     view.width=Math.round(box.width*dpr);view.height=Math.round(box.height*dpr);
     scale=view.width/W;
     ctx.setTransform(scale,0,0,view.height/H,0,0);
     ctx.lineCap='round';ctx.lineJoin='round';
-    left=mobile?trace('NewTone',141,74,129,438):trace('NewTone',157,299,142,478);
-    prism=mobile?{x:192,y:350,s:.56}:{x:945,y:299,s:1};
-    const widths=[181,182,244,287,495];
-    outputs=words.map((str,i)=>trace(str,mobile?311:1160,prism.y+(i-2)*(mobile?81:103),mobile?74:92,widths[i]*(mobile?.74:1)));
+    left=mobile?trace('NewTone',24,168,67,224):trace('NewTone',157,299,142,478);
+    prism=mobile?{x:371,y:168,s:.53}:{x:945,y:299,s:1};
+    const widths=mobile?[76,78,105,129,241]:[181,182,244,287,476];
+    outputs=words.map((str,i)=>trace(str,mobile?456:1160,
+      prism.y+(i-2)*(mobile?54:103),mobile?60:92,widths[i]));
     paint();
   }
   function paint(){
     const {x,y,s}=prism;
-    const enter=x-195*s,offset=mobile?W:0;
-    const duration=mobile?4.25:4.65;
+    const enter=x-195*s;
+    const duration=mobile?3.6:4.65;
     const t=clock;
-    const head=(t%duration)/duration*(W+offset+230)-85;
-    const h=head-offset;
+    const head=(t%duration)/duration*(W+(mobile?116:230))-(mobile?42:85);
     ctx.clearRect(0,0,W,H);
     const end=left.x+left.width;
-    wave(0,left.y,left.x,left.y,head,t,0,ink,38);
+    wave(0,left.y,left.x,left.y,head,t,0,ink,mobile?13:38);
     lettering(left,head,t,ink);
-    wave(end,left.y,mobile?W:enter,left.y,head,t,0,ink,32);
-    if(mobile)wave(0,y,enter,y,h,t,0,ink,23);
+    wave(end,left.y,enter,y,head,t,0,ink,mobile?13:32);
     travel(left.x,left.y,end,left.y,head,'#315dce9c',11);
-    if(head>0&&head<(mobile?W:enter))spark(head,left.y,'#5277db',unit);
-    if(mobile&&h>0&&h<enter)spark(h,y,'#5277db',unit);
+    if(head>0&&head<enter)spark(head,y,'#5277db',unit);
     ctx.drawImage(glass,x-400*s,y-191*s,600*s,460*s);
     // The packet crosses the optical path, then disperses at the exit face.
-    const intensity=peak(h-x,85*s);
-    if(h>enter-40*s&&h<x+40*s){
+    const intensity=peak(head-x,85*s);
+    if(head>enter-40*s&&head<x+40*s){
       ctx.save();
       ctx.beginPath();ctx.rect(enter,y-40*s,x-enter,80*s);ctx.clip();
-      const shine=ctx.createLinearGradient(h-90*s,0,h+12*s,0);
+      const shine=ctx.createLinearGradient(head-90*s,0,head+12*s,0);
       shine.addColorStop(0,'#5488ff00');shine.addColorStop(.8,'#478cff');shine.addColorStop(1,'#fff');
-      line(Math.max(enter,h-90*s),y,Math.min(x,h+12*s),y,shine,4*s);
-      travel(enter,y,x,y,h,'#2c6bff',15);
-      glow(h,y,40*s,'#409affbd');glow(h,y,19*s,'#ffffff');
+      line(Math.max(enter,head-90*s),y,Math.min(x,head+12*s),y,shine,4*s);
+      travel(enter,y,x,y,head,'#2c6bff',15);
+      glow(head,y,40*s,'#409affbd');glow(head,y,19*s,'#ffffff');
       ctx.restore();
     }
     ctx.save();ctx.globalAlpha=intensity;
@@ -184,8 +182,9 @@
     ctx.restore();
     for(let i=0;i<5;i++){
       const w=outputs[i], color=colors[i],start=w.x+w.width;
-      const bend=w.x-(mobile?32:63);
-      const headX=h-Math.max(0,Math.min(1,(h-x)/(bend-x)))*(Math.hypot(bend-x,w.y-y)-(bend-x))*.56;
+      const bend=w.x-(mobile?22:63);
+      const delay=(Math.hypot(bend-x,w.y-y)-(bend-x))*.45;
+      const headX=head-clamp((head-x)/(bend-x))*delay;
       line(x,y,bend,w.y,color,2.35*unit);
       travel(x,y,bend,w.y,headX,color,10);
       wave(bend,w.y,w.x,w.y,headX,t,i+1,color,23*unit);
@@ -212,7 +211,7 @@
   function init(){
     if(ready||!photo.naturalWidth)return;
     glass=glassLayer();layout();ready=true;
-    photo.hidden=true;photo.style.display='none';toggle.hidden=false;
+    toggle.hidden=false;
     new ResizeObserver(layout).observe(view.parentElement);
     new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()}).observe(view);
     toggle.onclick=()=>{playing=!playing;sync()};

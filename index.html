@@ -9,6 +9,7 @@
 <link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="style.css">
 <script defer src="signal.js"></script>
+<script defer src="demo-data.js"></script>
 <script defer src="main.js"></script>
 </head>
 <body id="top">
@@ -16,21 +17,20 @@
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.5 4.6Q6.5 2.5 8.5 3.6L21 11Q22.5 12 21 13L8.5 20.4Q6.5 21.5 6.5 19.4Z"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
 <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.1.8c.2 2.9-2.1 5.5-4.9 5.4C12 3.5 14.4 1 17.1.8ZM20.8 8.4c-3.6 2.2-3.2 7.1.7 8.5-.6 2.1-3 6.3-5.4 6.3-1.4 0-2.1-.9-3.9-.9-1.7 0-2.6.9-4 .9-2.4 0-5.8-5.4-5.8-10 0-4.3 2.8-7 6.1-7 1.6 0 2.8.9 3.9.9 1 0 2.7-1 4.5-1 1.8 0 3.2.9 3.9 2.3Z"/></symbol>
-<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-<symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
 </svg>
 <header class="wrap">
 <a class="brand" href="#top"><img src="assets/mark.svg" width="38" height="36" alt="">NewTone</a>
 <nav aria-label="Main"><a href="#listen">Listen</a><a href="#setup">How it works</a><a href="#results">Results</a></nav>
-<a class="contact" href="https://t.me/pudan416" target="_blank" rel="noopener">Feedback <svg><use href="#ext"/></svg></a>
+<a class="contact" href="https://pudan.me/">Kosta Pudan</a>
 </header>
 <main>
 <section class="hero" aria-label="NewTone">
-<h1 class="sr">NewTone — hide your words from AI transcription.</h1>
+<h1 class="sr">NewTone — hide your words from AI transcription</h1>
 <div class="visual">
-<img id="reference" src="assets/hero.png" alt="" fetchpriority="high">
+<img id="reference" src="assets/hero.png" alt="" fetchpriority="high" hidden>
 <canvas id="signal" aria-hidden="true"></canvas>
+<noscript><p class="hero-fallback">hide your words from AI transcription</p></noscript>
 <button id="motion" aria-label="Pause animation" hidden><svg><use href="#pause"/></svg></button>
 </div>
 <div class="heroText">
@@ -45,20 +45,28 @@
 <section id="listen" class="tint">
 <div class="wrap pane">
 <div class="intro">
-<h2>One voice. <br>Two transcripts.</h2>
-<p>Listen to the same sentence with and without the filter. Below each recording, you’ll see what Whisper Base heard.</p>
-<div class="switcher"><button aria-label="Previous sample" class="circle" id="prev"><svg><use href="#arrow"/></svg></button><span id="count" aria-live="polite">Sample 1 of 2</span><button class="circle" id="next" aria-label="Next sample"><svg><use href="#arrow"/></svg></button></div>
+<h2>Hear what changes</h2>
+<p>Play the same recording with and without NewTone. The transcript appears as the clip plays.</p>
+<div class="sample-picker" role="group" aria-label="Recording language">
+<button type="button" data-language="en" aria-pressed="true">English</button>
+<button type="button" data-language="ru" aria-pressed="false" lang="ru">Русский</button>
+</div>
+<p class="demo-method">Selected recordings · Whisper Base · NewTone 0.21</p>
 </div>
 <div class="recordings">
-<div class="track" data-mode="plain">
-<div class="row"><button class="circle listen" aria-label="Play original"><svg><use href="#play"/></svg></button><strong>Original</strong><canvas aria-hidden="true"></canvas><time></time></div>
-<blockquote></blockquote>
+<div class="track" data-mode="original">
+<div class="row"><button class="circle listen" aria-label="Play original"><svg aria-hidden="true"><use href="#play"/></svg></button><strong>Original</strong><canvas aria-hidden="true"></canvas><time></time></div>
+<div class="caption"><p class="caption-hint">Play to reveal the transcript</p><p class="caption-words"></p></div>
 </div>
 <div class="track" data-mode="filtered">
-<div class="row"><button class="circle listen" aria-label="Play filtered audio"><svg><use href="#play"/></svg></button><strong>With NewTone</strong><canvas aria-hidden="true"></canvas><time></time></div>
-<blockquote></blockquote>
+<div class="row"><button class="circle listen" aria-label="Play filtered audio"><svg aria-hidden="true"><use href="#play"/></svg></button><strong>With NewTone</strong><canvas aria-hidden="true"></canvas><time></time></div>
+<div class="caption"><p class="caption-hint">Play to reveal the transcript</p><p class="caption-words"></p></div>
 </div>
-<small id="source"></small>
+<p id="audio-status" role="status"></p>
+<details class="demo-details">
+<summary>Read transcripts and see recording details</summary>
+<div id="demo-details-content"></div>
+</details>
 </div>
 </div>
 </section>
@@ -97,7 +105,7 @@
 <details><summary>Test method and audio credits</summary>
 <p>For each clip, both versions went through the same Opus compression at 16 kHz. We ran recognition locally, outside a call. Noise suppression and call quality can change the result.</p>
 <p>We counted the longest sequence of words in the original order, ignoring case and punctuation. Extra words carried no penalty. English matches fell from 972 to 130 and Russian from 118 to 13. These percentages don’t measure the chance of hiding a specific phrase.</p>
-<p>English recordings and the two audio examples come from <a href="https://www.openslr.org/12/">LibriSpeech test-clean</a> (V. Panayotov, G. Chen, D. Povey and S. Khudanpur, 2015, LibriVox, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Both clips were re-encoded for playback, with NewTone applied to the filtered versions. Russian recordings come from <a href="https://huggingface.co/datasets/bond005/sberdevices_golos_10h_crowd">Golos Crowd</a>.</p>
+<p>The English benchmark recordings come from <a href="https://www.openslr.org/12/">LibriSpeech test-clean</a> (V. Panayotov, G. Chen, D. Povey and S. Khudanpur, 2015, LibriVox, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). The Russian benchmark recordings come from <a href="https://huggingface.co/datasets/bond005/sberdevices_golos_10h_crowd">Golos Crowd</a>.</p>
 <p><a href="assets/Results-EN.csv" download="Results-EN.csv">English data (CSV)</a> · <a href="assets/Results-RU.csv" download="Results-RU.csv">Russian data (CSV)</a></p>
 </details>
 </div>
@@ -109,15 +117,21 @@
 <button class="primary" data-download><svg><use href="#apple"/></svg>Download for Mac</button>
 <small>Preview 0.21 &nbsp;·&nbsp; macOS 14.2 or later</small>
 </section>
+<section class="creator tint" aria-label="A note from the creator">
+<figure class="wrap">
+<blockquote><p>A passing comment can be recorded, transcribed by AI, and stored as searchable text on someone else’s server. I’m building NewTone so I can make the words I choose harder to transcribe, with a click on my Mac.</p></blockquote>
+<figcaption><a href="https://pudan.me/">Kosta Pudan</a><span>Creator of NewTone</span></figcaption>
+</figure>
+</section>
 </main>
-<footer class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" width="34" height="32" alt="">NewTone</a><a class="contact" href="https://t.me/pudan416" target="_blank" rel="noopener">Telegram @pudan416 <svg><use href="#ext"/></svg></a></footer>
+<footer class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" width="34" height="32" alt="">NewTone</a><a class="contact" href="https://pudan.me/">A project by Kosta Pudan</a></footer>
 <dialog aria-labelledby="downloadTitle"><button aria-label="Close" class="circle close"><svg><use href="#close"/></svg></button>
 <img src="assets/mark.svg" width="64" height="60" alt="">
 <h2 id="downloadTitle">NewTone for Mac</h2>
 <strong>Preview 0.21 · macOS 14.2+</strong>
 <p>This build is locally signed and hasn’t been notarized by Apple. macOS may prevent it from opening. Tested on Apple silicon. Intel support is unverified.</p>
 <p>Unzip the app, open NewTone and allow microphone access. Use Test to hear your voice before joining a call.</p>
-<a class="primary" href="assets/NewTone-0.21.zip" download="NewTone-0.21.zip">Download ZIP · 2.8 MB <svg style="transform:rotate(90deg)"><use href="#arrow"/></svg></a>
+<a class="primary" href="assets/NewTone-0.21.zip" download="NewTone-0.21.zip">Download ZIP · 2.8 MB</a>
 </dialog>
 </body>
 </html>
