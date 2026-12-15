@@ -11,6 +11,7 @@ a{text-decoration:none}
 header,footer,.contact,.brand,nav,.actions,.primary,.secondary,.sample-picker,.row,.circle,#motion,.legend,.legend span,.bar{display:flex;align-items:center}
 header,footer{height:96px;justify-content:space-between;position:relative}
 .brand{font-size:24px;font-weight:650;letter-spacing:-1px;gap:8px;line-height:1}
+header .brand img{display:block;width:58px;height:auto}
 .contact,nav{font-size:15px;font-weight:500}
 .contact{gap:6px}
 .contact svg{width:16px}
@@ -133,6 +134,7 @@ nav{display:none}
 .wrap{width:88%}
 .brand{font-size:21px;gap:5px}
 .brand img{width:32px}
+header .brand img{width:49px}
 .contact{font-size:14px}
 .hero{min-height:min(580px,calc(100svh - 72px));padding:48px 0 68px}
 .visual{aspect-ratio:720/365;max-width:660px;margin:0 auto}
