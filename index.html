@@ -7,8 +7,8 @@
 <title>NewTone — A voice filter for Mac</title>
 <meta name="description" content="NewTone filters your voice locally on your Mac to make automatic transcription harder. Hear what changes and see the test results.">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css">
-<script defer src="signal.js"></script>
+<link rel="stylesheet" href="style.css?v=mobile-waves">
+<script defer src="signal.js?v=mobile-waves"></script>
 <script defer src="demo-data.js"></script>
 <script defer src="main.js"></script>
 </head>
@@ -26,11 +26,14 @@
 </header>
 <main>
 <section class="hero" aria-label="NewTone">
-<h1 class="sr">NewTone — hide your words from AI transcription</h1>
+<h1 class="sr">NewTone<span class="desktop-hero-copy"> — hide your words from AI transcription</span></h1>
 <div class="visual">
 <img id="reference" src="assets/hero.png" alt="" fetchpriority="high" hidden>
 <canvas id="signal" aria-hidden="true"></canvas>
-<noscript><p class="hero-fallback">hide your words from AI transcription</p></noscript>
+<noscript>
+<p class="hero-fallback desktop-hero-copy">hide your words from AI transcription</p>
+<p class="hero-fallback mobile-hero-copy">NewTone</p>
+</noscript>
 <button id="motion" aria-label="Pause animation" hidden><svg><use href="#pause"/></svg></button>
 </div>
 <div class="heroText">

@@ -144,11 +144,16 @@
     scale=view.width/W;
     ctx.setTransform(scale,0,0,view.height/H,0,0);
     ctx.lineCap='round';ctx.lineJoin='round';
-    left=mobile?trace('NewTone',24,168,67,224):trace('NewTone',157,299,142,478);
-    prism=mobile?{x:371,y:168,s:.53}:{x:945,y:299,s:1};
-    const widths=mobile?[76,78,105,129,241]:[181,182,244,287,476];
-    outputs=words.map((str,i)=>trace(str,mobile?456:1160,
-      prism.y+(i-2)*(mobile?54:103),mobile?60:92,widths[i]));
+    if (mobile) {
+      left = trace('NewTone', 22, 176, 70, 232);
+      prism = { x: 394, y: 176, s: .62 };
+      outputs = colors.map((_, i) => ({ y: prism.y + (i - 2) * 38 }));
+    } else {
+      left = trace('NewTone', 157, 299, 142, 478);
+      prism = { x: 945, y: 299, s: 1 };
+      const widths = [181, 182, 244, 287, 476];
+      outputs = words.map((word, i) => trace(word, 1160, prism.y + (i - 2) * 103, 92, widths[i]));
+    }
     paint();
   }
   function paint(){
@@ -181,16 +186,22 @@
     glow(x-15*s,y,94*s,'#9c75ff78');glow(x-44*s,y+113*s,91*s,'#46cfff59');
     ctx.restore();
     for(let i=0;i<5;i++){
-      const w=outputs[i], color=colors[i],start=w.x+w.width;
-      const bend=w.x-(mobile?22:63);
+      const w=outputs[i], color=colors[i];
+      const bend=mobile?465:w.x-63;
       const delay=(Math.hypot(bend-x,w.y-y)-(bend-x))*.45;
       const headX=head-clamp((head-x)/(bend-x))*delay;
       line(x,y,bend,w.y,color,2.35*unit);
       travel(x,y,bend,w.y,headX,color,10);
-      wave(bend,w.y,w.x,w.y,headX,t,i+1,color,23*unit);
-      lettering(w,headX,t,color);
-      travel(w.x,w.y,start,w.y,headX,color+'88',7);
-      wave(start,w.y,W,w.y,headX,t,i+3,color,33*unit);
+      if (mobile) {
+        const amplitude = (40 + i % 3 * 5) * unit;
+        wave(bend,w.y,W,w.y,headX,t,i+1,color,amplitude);
+      } else {
+        const start = w.x + w.width;
+        wave(bend,w.y,w.x,w.y,headX,t,i+1,color,23*unit);
+        lettering(w,headX,t,color);
+        travel(w.x,w.y,start,w.y,headX,color+'88',7);
+        wave(start,w.y,W,w.y,headX,t,i+3,color,33*unit);
+      }
       if(headX>x&&headX<W){
         const ypos=y+(w.y-y)*clamp((headX-x)/(bend-x));
         spark(headX,ypos,color,unit*1.2);

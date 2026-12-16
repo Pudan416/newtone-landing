@@ -71,6 +71,7 @@ h2{font-size:clamp(44px,4.5vw,72px);font-weight:550;line-height:1.025;letter-spa
 .demo-details p strong{font-weight:600;color:var(--ink)}
 #audio-status:empty{display:none}
 #audio-status{margin-top:12px;color:#8f1736}
+.mobile-hero-copy{display:none}
 .hero-fallback{text-align:center;max-width:18ch;margin:32px auto;font-size:28px;color:var(--ink)}
 .creator{padding:clamp(58px,8vw,110px) 0}
 .creator figure{max-width:840px;margin-block:0;text-align:center}
@@ -129,6 +130,8 @@ nav{gap:20px}
 #motion{bottom:0}
 }
 @media(max-width:740px){
+.desktop-hero-copy{display:none}
+.mobile-hero-copy{display:block}
 header,footer{height:72px}
 nav{display:none}
 .wrap{width:88%}
