@@ -59,7 +59,7 @@ small{display:block;font-size:13px;color:var(--subtle);line-height:1.55}
 .tint{background:var(--tint)}
 .pane{display:grid;grid-template-columns: .92fr 1.08fr;gap:8%;padding:clamp(85px,10vw,165px) 0;align-items:center;max-width:1120px}
 h2{font-size:clamp(44px,4.5vw,72px);font-weight:550;line-height:1.025;letter-spacing:-.055em;text-wrap:balance}
-.intro p,.last p,dialog p{font-size:18px;letter-spacing:-.015em;color:var(--muted);margin-top:22px;max-width:390px}
+.intro p,.last p{font-size:18px;letter-spacing:-.015em;color:var(--muted);margin-top:22px;max-width:390px}
 .sample-picker{
   width:fit-content;gap:3px;padding:3px;margin-top:25px;
   border:1px solid var(--outline);border-radius:24px
@@ -138,9 +138,17 @@ details a{text-decoration:underline;text-underline-offset:2px}
 footer{border-top:1px solid var(--line)}
 dialog{background:var(--dialog-bg,white);border:none;border-radius:24px;max-width:min(92%,465px);padding:36px;color:var(--ink);box-shadow:var(--dialog-shadow,0 22px 100px #11182724)}
 dialog::backdrop{background:var(--veil,#11182752);backdrop-filter:blur(8px)}
-dialog h2{font-size:36px;margin:12px 0}
-dialog p{font-size:16px;margin-top:16px}
-dialog .primary{width:100%;margin-top:25px}
+dialog .download-app{display:flex;align-items:center;gap:10px;margin-left:-6px;padding-right:32px}
+.download-app img{display:block}
+dialog h2{font-size:26px;letter-spacing:-.045em}
+.download-app small{margin-top:4px}
+dialog .primary{width:100%;margin-top:22px}
+.download-trust{text-align:center;margin:10px 0 24px}
+dialog h3{border-top:1px solid var(--line);padding:20px 0 16px;font-size:18px;letter-spacing:-.025em}
+dialog li{padding-left:36px;font-size:15px;color:var(--muted);letter-spacing:-.012em}
+dialog li:before{width:24px;height:24px;font-size:13px;color:var(--ink)}
+dialog li+li{margin-top:14px}
+dialog li strong{color:var(--ink);font-weight:550}
 .close{position:absolute;right:22px;top:22px}
 @media(max-width:900px){
 .pane{gap:5%;grid-template-columns: .85fr 1.15fr}
@@ -201,3 +209,21 @@ header{height:76px}
 .actions{margin:22px auto 15px}
 }
 @media(max-width:360px){#motion{right:2%;width:26px;height:26px}}
+
+@media(max-width:480px){
+  dialog .download-app{gap:6px;padding-right:25px}
+  .download-app img{width:52px;height:52px}
+  dialog h2{font-size:clamp(18px,5.6vw,24px)}
+  dialog .close{top:14px;right:14px}
+  dialog .primary{padding-inline:10px;font-size:15px}
+  dialog li{font-size:14px;padding-left:32px}
+  .download-trust{font-size:12px;margin-bottom:18px}
+}
+@media(max-width:360px){
+  dialog{padding:18px}
+  dialog .download-app{padding-right:34px}
+  dialog .primary{height:46px;margin-top:16px}
+  dialog h3{padding:14px 0 12px}
+  dialog li+li{margin-top:10px}
+  .download-trust{margin:8px 0 14px;text-wrap:balance}
+}

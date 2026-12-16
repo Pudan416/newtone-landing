@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-light-32.png" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-dark-16.png" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-dark-32.png" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css?v=themes">
+<link rel="stylesheet" href="style.css?v=themes-dmg027">
 <script defer src="signal.js?v=themes"></script>
 <script defer src="demo-data.js"></script>
 <script defer src="main.js?v=themes"></script>
@@ -124,7 +124,7 @@
 <h2>Filtered on your Mac.</h2>
 <p>NewTone processes audio locally and sends it to your calling app through a virtual microphone. The app and other people on the call can still record and transcribe it.</p>
 <button class="primary" data-download><svg><use href="#apple"/></svg>Download for Mac</button>
-<small>Preview 0.25 &nbsp;·&nbsp; macOS 14.2 or later</small>
+<small>Preview 0.27 &nbsp;·&nbsp; macOS 14.2 or later</small>
 </section>
 <section class="creator tint" aria-label="A note from the creator">
 <figure class="wrap">
@@ -135,15 +135,22 @@
 </main>
 <footer class="wrap"><a class="brand" href="#top"><img src="assets/mark-03a.svg?v=themes" width="58" height="27" alt="">NewTone</a><a class="contact" href="https://pudan.me/">A project by Kosta Pudan</a></footer>
 <dialog aria-labelledby="downloadTitle"><button aria-label="Close" class="circle close"><svg><use href="#close"/></svg></button>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/app-icon-dark.png">
-  <img src="assets/app-icon-light.png" width="80" height="80" alt="" style="display:block;margin-left:-8px">
-</picture>
-<h2 id="downloadTitle">NewTone for Mac</h2>
-<strong>Preview 0.25 · macOS 14.2+</strong>
-<p>This build is locally signed and hasn’t been notarized by Apple. macOS may prevent it from opening. Tested on Apple silicon. Intel support is unverified.</p>
-<p>Unzip the app, open NewTone and allow microphone access. Use Test to hear your voice before joining a call.</p>
-<a class="primary" href="assets/NewTone-0.25.zip" download="NewTone-0.25.zip">Download ZIP · 5.9 MB</a>
+<div class="download-app">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/app-icon-dark.png">
+    <img src="assets/app-icon-light.png" width="68" height="68" alt="">
+  </picture>
+  <div><h2 id="downloadTitle">NewTone for Mac</h2>
+  <small>Preview 0.27 · macOS 14.2+</small></div>
+</div>
+<a class="primary" href="assets/NewTone-0.27.dmg" download="NewTone-0.27.dmg">Download DMG · 7.4 MB</a>
+<small class="download-trust">Signed with Developer ID · Notarized by Apple</small>
+<h3>How to install</h3>
+<ol role="list">
+  <li>Open the DMG and drag <strong>NewTone</strong> to <strong>Applications</strong>.</li>
+  <li>Launch NewTone from Applications. Allow microphone and system audio access when prompted.</li>
+  <li>Choose <strong>NewTone</strong> as the microphone in your calling app. Turn on the mic in the NewTone widget.</li>
+</ol>
 </dialog>
 </body>
 </html>
