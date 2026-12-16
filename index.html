@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a101e" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex,nofollow">
 <title>NewTone — A voice filter for Mac</title>
 <meta name="description" content="NewTone filters your voice locally on your Mac to make automatic transcription harder. Hear what changes and see the test results.">
@@ -10,10 +13,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-light-32.png" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-dark-16.png" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-dark-32.png" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css?v=footer-03a">
-<script defer src="signal.js?v=mobile-type"></script>
+<link rel="stylesheet" href="style.css?v=themes">
+<script defer src="signal.js?v=themes"></script>
 <script defer src="demo-data.js"></script>
-<script defer src="main.js"></script>
+<script defer src="main.js?v=themes"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -23,7 +26,7 @@
 <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
 </svg>
 <header class="wrap">
-<a class="brand" href="#top"><img src="assets/mark-03a.svg" width="58" height="27" alt="">NewTone</a>
+<a class="brand" href="#top"><img src="assets/mark-03a.svg?v=themes" width="58" height="27" alt="">NewTone</a>
 <nav aria-label="Main"><a href="#listen">Listen</a><a href="#setup">How it works</a><a href="#results">Results</a></nav>
 <a class="contact" href="https://pudan.me/">Kosta Pudan</a>
 </header>
@@ -130,7 +133,7 @@
 </figure>
 </section>
 </main>
-<footer class="wrap"><a class="brand" href="#top"><img src="assets/mark-03a.svg" width="58" height="27" alt="">NewTone</a><a class="contact" href="https://pudan.me/">A project by Kosta Pudan</a></footer>
+<footer class="wrap"><a class="brand" href="#top"><img src="assets/mark-03a.svg?v=themes" width="58" height="27" alt="">NewTone</a><a class="contact" href="https://pudan.me/">A project by Kosta Pudan</a></footer>
 <dialog aria-labelledby="downloadTitle"><button aria-label="Close" class="circle close"><svg><use href="#close"/></svg></button>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/app-icon-dark.png">

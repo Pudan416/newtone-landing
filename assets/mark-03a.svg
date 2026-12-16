@@ -1,4 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 46" fill="none">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      g[stroke] { stroke: #edf4ff }
+      path[stroke="#eb534a"] { stroke: #ff7180 }
+      path[stroke="#1784f4"] { stroke: #63baff }
+      path[stroke="#8650db"] { stroke: #bf91ff }
+    }
+  </style>
   <g stroke-width="1.75" stroke-linecap="round">
     <path d="M70.7 25l26.3-12" stroke="#eb534a"/>
     <path d="M70.7 25l27.3-1" stroke="#1784f4"/>

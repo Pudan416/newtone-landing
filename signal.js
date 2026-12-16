@@ -4,9 +4,11 @@
   const view = document.querySelector('#signal'), ctx = view.getContext('2d');
   const photo = document.querySelector('#reference'), toggle = document.querySelector('#motion');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const colors = ['#e52330','#c95902','#00834c','#174cef','#7f26d6'];
+  const theme = matchMedia('(prefers-color-scheme: dark)');
+  const darkColors = ['#ff6879','#ffae57','#48e7a3','#6c9fff','#be86ff'];
+  const lightColors = ['#e52330','#c95902','#00834c','#174cef','#7f26d6'];
   const words = ['hide','your','words','from AI','transcription'];
-  const ink = '#0b1830', TAU = 2*Math.PI;
+  const TAU = 2*Math.PI;
   const peak = (x,width) => Math.exp(-((x/width)**2));
   const clamp = x => Math.max(0,Math.min(1,x));
   let mobile,W,H,scale,left,prism,outputs,glass,unit;
@@ -130,8 +132,24 @@
     g.translate(-545,-215);
     g.beginPath();
     for(const [x,y] of [[684,529],[750,409],[751,404],[832,260],[882,299],[946,406],[1009,501],[981,527],[1030,549],[1080,615],[1080,670],[547,670],[547,536]])g.lineTo(x,y);
-    g.closePath();g.clip();
+    g.closePath();
+    if (!theme.matches) g.clip();
     g.drawImage(photo,0,0,1882,836);
+    if (theme.matches) {
+      // Turn the white studio backdrop into black for additive blending.
+      // Preserve the original glass facets and tint their reflections blue.
+      g.globalCompositeOperation='difference';
+      g.fillStyle='#fff';
+      g.fillRect(545,215,600,460);
+      g.globalCompositeOperation='color';
+      g.fillStyle='#819fdb';
+      g.fillRect(545,215,600,460);
+      g.globalCompositeOperation='screen';
+      g.drawImage(g.canvas,545,215);
+      // Mask once after compositing so antialiased edges don't catch the glow.
+      g.globalCompositeOperation='destination-in';
+      g.fill();
+    }
     g.globalCompositeOperation='destination-in';
     const fade=g.createRadialGradient(841,456,198,841,456,284);
     fade.addColorStop(0,'#000');fade.addColorStop(1,'#0000');
@@ -155,7 +173,7 @@
     if (mobile) {
       left = trace('NewTone', 22, 176, 70, 252);
       prism = { x: 414, y: 176, s: .62 };
-      outputs = colors.map((_, i) => ({ y: prism.y + (i - 2) * 38 }));
+      outputs = words.map((_, i) => ({ y: prism.y + (i - 2) * 38 }));
     } else {
       left = trace('NewTone', 157, 299, 142, 478);
       prism = { x: 945, y: 299, s: 1 };
@@ -165,6 +183,9 @@
     paint();
   }
   function paint(){
+    const dark = theme.matches;
+    const ink = dark ? '#e7f1ff' : '#0b1830';
+    const colors = dark ? darkColors : lightColors;
     const {x,y,s}=prism;
     const enter=x-195*s;
     const duration=mobile?3.6:4.65;
@@ -177,7 +198,18 @@
     wave(end,left.y,enter,y,head,t,0,ink,mobile?13:32);
     travel(left.x,left.y,end,left.y,head,'#315dce9c',11);
     if(head>0&&head<enter)spark(head,y,'#5277db',unit);
+    if (dark) {
+      ctx.save();
+      ctx.globalCompositeOperation='screen';
+      glow(x-102*s,y,224*s,'#2251a043');
+    }
     ctx.drawImage(glass,x-400*s,y-191*s,600*s,460*s);
+    if (dark) {
+      ctx.restore();
+      line(enter,y,x,y,'#b6e2ff',2.6*s);
+      glow(enter,y,26*s,'#8cd4ffbf');
+      glow(x,y,52*s,'#879affae');
+    }
     // The packet crosses the optical path, then disperses at the exit face.
     const intensity=peak(head-x,85*s);
     if(head>enter-40*s&&head<x+40*s){
@@ -230,6 +262,10 @@
   function init(){
     if(ready||!photo.naturalWidth)return;
     glass=glassLayer();layout();ready=true;
+    theme.addEventListener('change', () => {
+      glass = glassLayer();
+      paint();
+    });
     toggle.hidden=false;
     new ResizeObserver(layout).observe(view.parentElement);
     new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()}).observe(view);

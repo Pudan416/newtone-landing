@@ -34,7 +34,9 @@ const tracks = [...document.querySelectorAll('.track')].map(card => ({
   words: [],
   hasPlayed: false
 }));
-const spectrum = ['#dc3150', '#d4780d', '#088350', '#2a56d9', '#7828bd'];
+const darkTheme = matchMedia('(prefers-color-scheme: dark)');
+const darkSpectrum = ['#ff7888', '#ffb45c', '#4ce5aa', '#76aeff', '#c28aff'];
+const lightSpectrum = ['#dc3150', '#d4780d', '#088350', '#2a56d9', '#7828bd'];
 const audioAsset = path => path;
 let language = 'en';
 let playbackFrame = 0;
@@ -54,6 +56,8 @@ function drawWave(track) {
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   ctx.clearRect(0, 0, width, height);
   const gradient = ctx.createLinearGradient(0, 0, width, 0);
+  const spectrum = darkTheme.matches ? darkSpectrum : lightSpectrum;
+  const played = darkTheme.matches ? '#f1f5ff' : '#101521';
   spectrum.forEach((color, index) => gradient.addColorStop(index / (spectrum.length - 1), color));
   const count = Math.max(1, Math.floor(width / 3));
   const position = audio.currentTime / recordings[language].duration;
@@ -64,7 +68,7 @@ function drawWave(track) {
     const x = fraction * width;
     const peak = data.peaks[Math.floor(fraction * data.peaks.length)];
     const amplitude = 1 + peak * (height * .39 / 100);
-    ctx.strokeStyle = fraction < position ? '#101521' : mode === 'filtered' ? gradient : '#8590a3';
+    ctx.strokeStyle = fraction < position ? played : mode === 'filtered' ? gradient : '#8590a3';
     ctx.beginPath();
     ctx.moveTo(x, height / 2 - amplitude);
     ctx.lineTo(x, height / 2 + amplitude);
@@ -189,4 +193,5 @@ for (const button of languageButtons) {
     if (language !== button.dataset.language) selectLanguage(button.dataset.language);
   });
 }
+darkTheme.addEventListener('change', () => tracks.forEach(drawWave));
 selectLanguage('en');
