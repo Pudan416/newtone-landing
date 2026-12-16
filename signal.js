@@ -29,23 +29,31 @@
       const runs=[]; let inside=false;
       for(let j=0;j<420;j++){
         const solid=data[4*(j*1550+i)+3]>110;
-        if(solid!==inside) runs.push((j-300)*size/300+size*.33);
+        if(solid!==inside) runs.push(j);
         inside=solid;
       }
       if(runs.length){first=Math.min(first,i);end=i;}
       cols.push(runs);
     }
-    const pitch=size*(mobile?.035:.032);
-    const count=Math.round(width/pitch);
-    const stripes=[];
-    for(let i=0;i<count;i++){
-      const u=(i+.5)/count, bands=cols[Math.round(first+(end-first)*u)];
-      for(let k=0;k<bands.length;k+=2){
-        const h=(bands[k+1]-bands[k])*.5;
-        stripes.push([u*width,bands[k]+h,h]);
+    // Fit the mobile wordmark with one scale for both axes.
+    const glyphWidth = end - first;
+    const fittedWidth = mobile ? Math.min(width, glyphWidth * size / 300) : width;
+    const fittedSize = mobile ? fittedWidth * 300 / glyphWidth : size;
+    const pitch = fittedSize * (mobile ? .035 : .032);
+    const count = Math.round(fittedWidth / pitch);
+    const stripes = [];
+    const glyphY = row => (row - 300) * fittedSize / 300 + fittedSize * .33;
+    for (let i = 0; i < count; i++) {
+      const u = (i + .5) / count;
+      const bands = cols[Math.round(first + glyphWidth * u)];
+      for (let k = 0; k < bands.length; k += 2) {
+        const top = glyphY(bands[k]);
+        const bottom = glyphY(bands[k + 1]);
+        const halfHeight = (bottom - top) * .5;
+        stripes.push([u * fittedWidth, top + halfHeight, halfHeight]);
       }
     }
-    return {x,y,width,stripes,pitch:width/count};
+    return { x, y, width: fittedWidth, stripes, pitch: fittedWidth / count };
   }
   // Each short oscillation tapers at both ends. The passing pressure envelope
   // changes amplitude and phase locally without displacing the word as a whole.
@@ -145,8 +153,8 @@
     ctx.setTransform(scale,0,0,view.height/H,0,0);
     ctx.lineCap='round';ctx.lineJoin='round';
     if (mobile) {
-      left = trace('NewTone', 22, 176, 70, 232);
-      prism = { x: 394, y: 176, s: .62 };
+      left = trace('NewTone', 22, 176, 70, 252);
+      prism = { x: 414, y: 176, s: .62 };
       outputs = colors.map((_, i) => ({ y: prism.y + (i - 2) * 38 }));
     } else {
       left = trace('NewTone', 157, 299, 142, 478);
@@ -187,7 +195,7 @@
     ctx.restore();
     for(let i=0;i<5;i++){
       const w=outputs[i], color=colors[i];
-      const bend=mobile?465:w.x-63;
+      const bend=mobile?483:w.x-63;
       const delay=(Math.hypot(bend-x,w.y-y)-(bend-x))*.45;
       const headX=head-clamp((head-x)/(bend-x))*delay;
       line(x,y,bend,w.y,color,2.35*unit);

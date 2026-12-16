@@ -143,7 +143,7 @@ header .brand img{width:49px}
 .visual{aspect-ratio:720/365;max-width:660px;margin:0 auto}
 #motion{right:5%;bottom:0;width:30px;height:30px}
 .heroText{margin-top:22px}
-.heroText p{max-width:410px;margin:auto;font-size:clamp(20px,5.6vw,26px)}
+.heroText p{max-width:410px;margin:auto;font-size:clamp(20px,5.6vw,26px);letter-spacing:normal}
 .wide{display:none}
 .actions{gap:10px;margin:24px auto 16px}
 .heroText small{max-width:335px;margin:auto}
