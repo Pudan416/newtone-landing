@@ -6,7 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <title>NewTone — A voice filter for Mac</title>
 <meta name="description" content="NewTone filters your voice locally on your Mac to make automatic transcription harder. Hear what changes and see the test results.">
-<link rel="icon" href="assets/mark.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-light-16.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-light-32.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-dark-16.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-dark-32.png" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="style.css?v=mobile-type">
 <script defer src="signal.js?v=mobile-type"></script>
 <script defer src="demo-data.js"></script>
@@ -129,7 +132,10 @@
 </main>
 <footer class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" width="34" height="32" alt="">NewTone</a><a class="contact" href="https://pudan.me/">A project by Kosta Pudan</a></footer>
 <dialog aria-labelledby="downloadTitle"><button aria-label="Close" class="circle close"><svg><use href="#close"/></svg></button>
-<img src="assets/mark.svg" width="64" height="60" alt="">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/app-icon-dark.png">
+  <img src="assets/app-icon-light.png" width="80" height="80" alt="" style="display:block;margin-left:-8px">
+</picture>
 <h2 id="downloadTitle">NewTone for Mac</h2>
 <strong>Preview 0.25 · macOS 14.2+</strong>
 <p>This build is locally signed and hasn’t been notarized by Apple. macOS may prevent it from opening. Tested on Apple silicon. Intel support is unverified.</p>
