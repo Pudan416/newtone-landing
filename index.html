@@ -31,7 +31,9 @@
 <link rel="stylesheet" href="style.css?v=dmg027-kofi">
 <script defer src="signal.js?v=themes"></script>
 <script defer src="demo-data.js"></script>
+<link rel="stylesheet" href="analytics.css?v=1">
 <script defer src="main.js?v=themes"></script>
+<script defer src="analytics.js?v=1"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -152,7 +154,14 @@
 </figure>
 </section>
 </main>
-<footer class="wrap"><a class="brand" href="#top"><img src="assets/mark-03a.svg?v=themes" width="58" height="27" alt="">NewTone</a><a class="contact" href="https://pudan.me/">A project by Kosta Pudan</a></footer>
+<footer class="wrap"><a class="brand" href="#top"><img src="assets/mark-03a.svg?v=themes" width="58" height="27" alt="">NewTone</a><button hidden id="analytics-settings" aria-controls="analytics-note" aria-expanded="false">Cookie settings</button><a class="contact" href="https://pudan.me/">A project by Kosta Pudan</a></footer>
+<aside hidden id="analytics-note" aria-label="Analytics cookies">
+  <p>Allow Google Analytics cookies for visits and download clicks? <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Details</a></p>
+  <div>
+    <button type="button" value="no">No thanks</button>
+    <button type="button" value="yes">Allow</button>
+  </div>
+</aside>
 <dialog aria-labelledby="downloadTitle"><button aria-label="Close" class="circle close"><svg><use href="#close"/></svg></button>
 <div class="download-app">
   <picture>
@@ -162,7 +171,7 @@
   <div><h2 id="downloadTitle">NewTone for Mac</h2>
   <small>Preview 0.27 · macOS 14.2+</small></div>
 </div>
-<a class="primary" href="assets/NewTone-0.27.dmg" download="NewTone-0.27.dmg">Download free · DMG · 7.4 MB</a>
+<a class="primary" href="https://github.com/Pudan416/newtone-landing/releases/download/v0.27/NewTone-0.27.dmg" download="NewTone-0.27.dmg">Download free · DMG · 7.4 MB</a>
 <small class="download-trust">Signed with Developer ID · Notarized by Apple</small>
 <a class="secondary coffee" href="https://ko-fi.com/pudan" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#coffee"/></svg>Donate €5 on Ko-fi<span class="sr"> (opens in a new tab)</span></a>
 <h3>How to install</h3>
